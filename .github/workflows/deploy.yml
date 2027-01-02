@@ -25,10 +25,30 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Stage public site files
+        run: |
+          mkdir -p _site/blog _site/images _site/assets
+          cp -a \
+            index.html about.html contact.html privacy.html terms.html \
+            editorial-policy.html author-brenda-kay.html author-brenda-kay.jpg \
+            sources-and-methodology.html disclaimer.html \
+            mortgage-calculator.html loan-payoff-calculator.html \
+            savings-goal-calculator.html compound-interest-calculator.html \
+            tax-withholding-calculator.html freelancer-rate-calculator.html \
+            mortgage-calculator-texas.html mortgage-calculator-california.html \
+            mortgage-calculator-florida.html mortgage-calculator-new-york.html \
+            mortgage-calculator-illinois.html \
+            sitemap.xml robots.txt ads.txt CNAME .nojekyll favicon.svg \
+            _site/
+          cp -a blog/*.html _site/blog/
+          cp -a images/. _site/images/
+          cp -a assets/. _site/assets/
+          # Internal repo files stay unpublished:
+          # refresh-prompt.md, julie-state.json, blog/content-additions-done.txt, .github/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
